@@ -8,13 +8,13 @@
 - EndPoint : `POST /v1/user/signup`
 - Request
     
-    ```json
-    {
-    		"email": "test@test.com",
-    		"password": "hashed_password",
-    		"nickname": "커피먹는원숭이"
-    }
-    ```
+```json
+{
+    "email": "test@test.com",
+    "password": "hashed_password",
+    "nickname": "커피먹는원숭이"
+}
+```
     
 - Response
     
