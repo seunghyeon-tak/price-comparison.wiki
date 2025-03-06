@@ -326,3 +326,267 @@
     }
 }
 ```
+
+### 🔹 상품 검색 API
+
+- EndPoint : `GET /v1/products`
+- Query Params : `?keyword=생수`
+- Response
+    
+```json
+{
+    "result": [
+        "result_code": 200,
+        "result_message": "success",
+        "result_description": "success"
+    ],
+    "data": {
+        "products": [
+            {
+                "images": [
+                    {
+                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
+                    },
+                    {
+                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
+                    }
+                ],
+                "category": "water",
+                "store": "coupang",
+                "name": "탐사수 생수",
+                "price": 5500
+            },
+            {
+                "images": [
+                    {
+                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
+                    },
+                    {
+                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
+                    }
+                ],
+                "category": "water",
+                "store": "naver",
+                "name": "삼다수",
+                "price": 12000
+            },
+        ]
+    }
+}
+```
+
+### 🔹 상품 상세 API
+
+- EndPoint : `GET /v1/products/4124`
+- Response
+    
+```json
+{
+    "result": [
+        "result_code": 200,
+        "result_message": "success",
+        "result_description": "success"
+    ],
+    "data": {
+        "id": 4124,
+        "images": [
+            {
+                "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
+            },
+            {
+                "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
+            }
+        ],
+            "category": "water",
+            "store": "coupang",
+            "name": "탐사수 생수",
+            "price": 5500
+    }
+}
+```
+
+### 🔹 상품 삭제 API
+
+- EndPoint : `DELETE /v1/product/4125`
+- Request
+    
+```json
+{
+    "id": 4125
+}
+```
+
+### 🔹 상품 가격 최신화 API (크롤링한 데이터로 상품들 최신화 시키기)
+
+- EndPoint : `PUT /v1/product/4124`
+- Request
+    
+```json
+{
+    "id": 4124
+}
+```
+    
+- Response
+    
+```json
+{
+    "result": {
+        "result_code": 200,
+        "result_message": "success",
+        "result_description": "success"
+    },
+    "data": {
+        "price": 5000,
+        "updated_at": "2025-03-02T12:00:00Z"
+    }
+}
+```
+
+### 🔹 상품 가격 떨어졌을때 알림 API (기존가 보다 떨어졌을때 알림보내기-웹 자체 알람 방법 있으면 그걸로 만약 어려우면 smtp로 이메일 알람으로 대체)
+
+- EndPoint : `POST /v1/user/notification`
+- Response
+    
+```json
+{
+    "result": {
+        "result_code": 200,
+        "result_message": "success",
+        "result_description": "success"
+    },
+    "data": {
+        "product_id": 4124,
+        "target_price": 5000,
+        "alert_type": "email"  // or "push" or none
+    }
+}
+```
+
+### 🔹 상품 구매 API (쇼핑몰로 이동)
+
+- EndPoint : `GET /v1/product/{id}/purchase`
+- Query Params : `?store=coupang`
+- Path Params : id (product_id)
+- Response
+    
+```json
+{
+    "result": {
+        "result_code": 200,
+        "result_message": "success",
+        "result_description": "상품 구매 URL 조회 성공"
+    },
+    "data": {
+        "product_id": 4124,
+        "store": "coupang",
+        "purchase_url": "https://coupang.com/product/4124"
+    }
+}
+```
+    
+## 📌 크롤링 관련 API
+### 🔹 전체 크롤링 실행 API (관리자 전용)
+
+- EndPoint : `POST /v1/crawling/start`
+- Request
+    
+```json
+{
+    "stores": ["coupang", "11st", "naver"]
+}
+```
+    
+- Response
+    
+```json
+{
+    "result": {
+        "result_code": 200,
+        "result_message": "success",
+        "result_description": "크롤링이 시작되었습니다."
+    },
+    "data": {
+        "task_id": "abc12345"
+    }
+}
+```
+
+### 🔹 특정 상품 크롤링 API (온디맨드 크롤링) - 사용자가 요청한 상품만 실시간으로 크롤링해서 최신 가격을 업데이트
+
+- EndPoint : `POST /v1/crawling/products`
+- Request
+    
+```json
+{
+    "product_id": 4124
+}
+```
+    
+- Response
+    
+```json
+{
+    "result": {
+        "result_code": 200,
+        "result_message": "success",
+        "result_description": "상품 크롤링이 시작되었습니다."
+    },
+    "data": {
+        "task_id": "xyz98765"
+    }
+}
+```
+    
+
+### 🔹 크롤링 진행 상태 확인 API
+
+- EndPoint : `GET /v1/crawling/status`
+- Response
+    
+```json
+{
+    "result": {
+        "result_code": 200,
+        "result_message": "success",
+        "result_description": "현재 크롤링 상태 조회 성공"
+    },
+    "data": {
+        "running": true,
+        "last_executed": "2025-03-02T12:00:00Z",
+        "last_success": "2025-03-02T11:50:00Z"
+    }
+}
+```
+    
+
+### 🔹 크롤링 로그 조회 API
+
+- EndPoint : `GET /v1/crawling/logs`
+- Response
+    
+```json
+{
+    "result": {
+        "result_code": 200,
+        "result_message": "success",
+        "result_description": "크롤링 로그 조회 성공"
+    },
+    "data": {
+        "logs": [
+            {
+                "task_id": "abc12345",
+                "store": "coupang",
+                "status": "success",
+                "executed_at": "2025-03-02T12:00:00Z"
+            },
+            {
+                "task_id": "xyz98765",
+                "store": "naver",
+                "status": "failed",
+                "executed_at": "2025-03-01T10:30:00Z"
+            }
+        ]
+    }
+}
+```
