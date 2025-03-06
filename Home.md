@@ -9,6 +9,6 @@
 
 ## 📌 주요 문서
 
-- [API 명세]()
+- [API 명세](https://github.com/seunghyeon-tak/price-comparison/wiki/API%E2%80%90Docs)
 - [DB 설계]()
 - [크롤링 시스템]()
