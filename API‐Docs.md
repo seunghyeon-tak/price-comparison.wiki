@@ -2,43 +2,170 @@
 
 이 프로젝트의 주요 API 목록입니다.
 
-## 📌 사용자 관련 API
-### 🔹 회원가입 API
+## 📌 인증 관련 API
+### 🔹 카카오 로그인 API
 
-- EndPoint : `POST /v1/user/signup`
+- EndPoint : `GET /api/v1/auth/kakao-login`
+- Query Params : `?code=string`
+
+-Response
+
+```json
+{
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {
+    "accessToken": "string",
+    "user": {
+      "id": 0,
+      "email": "string",
+      "nickname": "string",
+      "alertType": "NONE"
+    }
+  }
+}
+```
+
+### 🔹 Token Refersh API
+
+- EndPoint : `POST /api/v1/auth/refresh`
+- Query Params : `?refreshToken=string`
+
+- Response
+
+```json
+{
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {
+    "accessToken": "string"
+  }
+}
+```
+
+### 🔹 로그인 API
+
+- EndPoint : `POST /api/v1/auth/login`
 - Request
-    
+
 ```json
 {
-    "email": "test@test.com",
-    "password": "hashed_password",
-    "nickname": "커피먹는원숭이"
+  "email": "string",
+  "password": "stringst"
 }
 ```
-    
+
 - Response
-    
+
 ```json
 {
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {
+    "accessToken": "string",
+    "user": {
+      "id": 0,
+      "email": "string",
+      "nickname": "string",
+      "alertType": "NONE"
     }
+  }
 }
 ```
 
-### 🔹 사용자 로그인 API (추가로 카카오 로그인 연동 필요 - OAuth 2.0 인증 방식 명시)
+## 📌 가격 알림 API
+### 🔹 알림 등록 리스트 API
 
-- EndPoint : `POST /v1/user/signin`
+- EndPoint : `GET /api/v1/price-alerts`
+- Query Params : `?page=0&size=10&sort=asc`
+
+- Response
+
+```json
+{
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {
+    "totalPages": 0,
+    "totalElements": 0,
+    "size": 0,
+    "content": [
+      {
+        "id": 0,
+        "productId": 0,
+        "productName": "string",
+        "productImageUrl": "string",
+        "latestPrice": 0,
+        "targetPrice": 0,
+        "isActive": true,
+        "createdAt": "2025-06-08T14:23:37.230Z"
+      }
+    ],
+    "number": 0,
+    "sort": {
+      "empty": true,
+      "sorted": true,
+      "unsorted": true
+    },
+    "pageable": {
+      "offset": 0,
+      "sort": {
+        "empty": true,
+        "sorted": true,
+        "unsorted": true
+      },
+      "paged": true,
+      "unpaged": true,
+      "pageNumber": 0,
+      "pageSize": 0
+    },
+    "numberOfElements": 0,
+    "first": true,
+    "last": true,
+    "empty": true
+  }
+}
+```
+
+### 🔹 상품 가격 알림 제거 API
+
+- EndPoint : `PATCH /api/v1/price-alerts/{productId}`
+- Query Params : `?productId=1`
+
+- Response
+
+```json
+{
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {}
+}
+```
+
+### 🔹 가격 알림 등록 API
+
+- EndPoint : `POST /api/v1/price-alerts`
 - Request
-    
+
 ```json
 {
-    "email": "test@test.com",
-    "password": "hashed_password",
+  "productId": 0,
+  "targetPrice": 1
 }
 ```
 
@@ -46,384 +173,258 @@
 
 ```json
 {
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
-    }
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {}
 }
 ```
 
-### 🔹 사용자 카드정보 API
-
-- EndPoint : `POST /v1/user/card`
-- Request
-    
-```json
-{
-    "cards": [
-        {
-            "name": "삼성카드"
-        },
-        {
-            "name": "신한카드"
-        }
-    ]
-}
-```
-
-- Response
-
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
-    }
-}
-```
-
-### 🔹 사용자 결제 카드 정보 수정 API
-
-- EndPoint : `PATCH /v1/user/card`
-- Request
-    
-```json
-{
-    "cards": [
-        {
-            "name": "삼성카드"
-        }
-    ]
-}
-```
-
-- Response
-
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
-    }
-}
-```
-
-### 🔹 사용자가 원하는 쇼핑몰을 선택 API
-
-- EndPoint : `POST /v1/user/store/pick`
-- Request
-    
-```json
-{
-    "pick": [
-        "coupang",
-        "11st",
-        "auction",
-        "naver"
-    ]
-}
-```
-
-- Response
-
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
-    }
-}
-```
-
-### 🔹 사용자가 원하는 쇼핑몰 수정 API
-
-- EndPoint : `PATCH /v1/user/store/pick`
-- Request
-    
-```json
-{
-    "pick": [
-        "coupang",
-        "11st",
-        "naver"
-    ]
-}
-```
-
-- Response
-
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
-    }
-}
-```
-
-### 🔹 사용자 상품 찜 등록 API
-
-- EndPoint : `POST /v1/user/choice`
-- Request
-    
-```json
-{
-    "product_choice": [
-        {
-            "id": 1
-        },
-        {
-            "id": 2
-        }
-    ]
-}
-```
-
-- Response
-
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
-    }
-}
-```
-
-### 🔹 사용자 상품 찜 리스트 API
-
-- EndPoint : `GET /v1/user/choice`
-- Response
-    
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
-        "product_choice": [
-            {
-                "id": 1,
-                "mini_image": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340",
-                "category": "water",
-                "store": "coupang",
-                "name": "탐사수 생수",
-                "price": 5500
-            }
-         ]
-    }
-}
-```
-
-### 🔹 사용자 상품 찜 수정 API
-
-- EndPoint : `PATCH /v1/user/choice`
-- Request
-    
-```json
-{
-    "product_choice": [
-        {
-            "category": "water",
-            "store": "coupang"
-        },
-        {
-            "category": "phone",
-            "store": "naver"
-        }
-    ]
-}
-```
-
-- Response
-
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
-    }
-}
-```
-
-## 📌 상품 관련 API
+## 📌 상품 API
 ### 🔹 상품 리스트 API
 
-- EndPoint : `GET /v1/products`
-- Query Params : `?category=water&store=coupang`
-- Request
-    
-```json
-{
-    "category": "water",
-    "store": "coupang"
-}
-```
-
+- EndPoint : `GET /api/v1/products`
+- Query Params : `?page=0&size=10&sort=DESC`
 - Response
-    
+
 ```json
 {
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
-        "products": [
-            {
-                "images": [
-                    {
-                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
-                    },
-                    {
-                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
-                    }
-                ],
-                "category": "water",
-                "store": "coupang",
-                "name": "탐사수 생수",
-                "price": 5500
-            },
-            {
-                "images": [
-                    {
-                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
-                    },
-                    {
-                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
-                    }
-                ],
-                "category": "water",
-                "store": "naver",
-                "name": "삼다수",
-                "price": 12000
-            },
-        ]
-    }
-}
-```
-
-### 🔹 상품 검색 API
-
-- EndPoint : `GET /v1/products`
-- Query Params : `?keyword=생수`
-- Response
-    
-```json
-{
-    "result": [
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {
+    "totalPages": 0,
+    "totalElements": 0,
+    "size": 0,
+    "content": [
+      {
+        "id": 0,
+        "name": "string",
+        "purchaseUrl": "string",
+        "description": "string",
+        "price": 0,
+        "createdAt": "2025-06-08T14:29:13.000Z"
+      }
     ],
-    "data": {
-        "products": [
-            {
-                "images": [
-                    {
-                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
-                    },
-                    {
-                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
-                    }
-                ],
-                "category": "water",
-                "store": "coupang",
-                "name": "탐사수 생수",
-                "price": 5500
-            },
-            {
-                "images": [
-                    {
-                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
-                    },
-                    {
-                        "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
-                    }
-                ],
-                "category": "water",
-                "store": "naver",
-                "name": "삼다수",
-                "price": 12000
-            },
-        ]
-    }
+    "number": 0,
+    "sort": {
+      "empty": true,
+      "sorted": true,
+      "unsorted": true
+    },
+    "pageable": {
+      "offset": 0,
+      "sort": {
+        "empty": true,
+        "sorted": true,
+        "unsorted": true
+      },
+      "paged": true,
+      "unpaged": true,
+      "pageNumber": 0,
+      "pageSize": 0
+    },
+    "numberOfElements": 0,
+    "first": true,
+    "last": true,
+    "empty": true
+  }
 }
 ```
 
-### 🔹 상품 상세 API
+### 🔹 특정 상품 상세 API
 
-- EndPoint : `GET /v1/products/4124`
+- EndPoint : `GET /api/v1/products/{prodcutId}`
+- Query Params : `?productId=1`
 - Response
-    
+
 ```json
 {
-    "result": [
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {
+    "id": 0,
+    "name": "string",
+    "category": "string",
+    "lowestPrice": 0,
+    "description": "string",
+    "images": [
+      "string"
     ],
-    "data": {
-        "id": 4124,
-        "images": [
-            {
-                "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
-            },
-            {
-                "url": "https://search.pstatic.net/common/?src=https%3A%2F%2Fshopphinf.pstatic.net%2F20250214_273%2F1739529619352KvfPN_JPEG%2F92301581646781282_1190318866.jpeg&type=a340"
-            }
-        ],
-            "category": "water",
-            "store": "coupang",
-            "name": "탐사수 생수",
-            "price": 5500
-    }
+    "stores": [
+      {
+        "storeName": "string",
+        "price": 0,
+        "productUrl": "string",
+        "lastUpdated": "2025-06-08T14:30:38.413Z"
+      }
+    ],
+    "createdAt": "2025-06-08T14:30:38.413Z"
+  }
 }
 ```
 
-### 🔹 상품 삭제 API
+## 📌 Redis API (가격 최신화 반영)
+### 🔹 현재 가격 정보 조회 API
 
-- EndPoint : `DELETE /v1/product/4125`
+- EndPoint : `GET /api/v1/redis/get`
+- Query Params : `?productId=1`
+
+- Response
+
+```json
+string
+```
+
+### 🔹 현재 가격(쇼핑몰) 저장 API
+
+- EndPoint : `POST /api/v1/redis/save`
+- Query Params : `?productId=1&price=15000`
+
+- Response
+
+```json
+string
+```
+
+## 📌 사용자 관련 API
+### 🔹 사용자 상품 찜 제거 API
+
+- EndPoint : `DELETE /api/v1/user/wishlist/{prodcutId}`
+- Query Params : `?productId=1`
+- Response
+
+```json
+{
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {}
+}
+```
+
+### 🔹 사용자 찜 목록 리스트 API
+
+- EndPoint : `GET /api/v1/user/wishlist`
+- Query Params : `?page=0&size=10&sort=DESC`
+- Response
+
+```json
+{
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {
+    "totalPages": 0,
+    "totalElements": 0,
+    "size": 0,
+    "content": [
+      {
+        "id": 0,
+        "imageUrl": "string",
+        "storeName": "string",
+        "name": "string",
+        "price": 0,
+        "favoritedAt": "2025-06-08T14:37:32.758Z"
+      }
+    ],
+    "number": 0,
+    "sort": {
+      "empty": true,
+      "sorted": true,
+      "unsorted": true
+    },
+    "pageable": {
+      "offset": 0,
+      "sort": {
+        "empty": true,
+        "sorted": true,
+        "unsorted": true
+      },
+      "paged": true,
+      "unpaged": true,
+      "pageNumber": 0,
+      "pageSize": 0
+    },
+    "numberOfElements": 0,
+    "first": true,
+    "last": true,
+    "empty": true
+  }
+}
+```
+
+### 🔹 사용자 찜 등록 API
+
+- EndPoint : `POST /api/v1/user/wishlist`
+- Request
+
+```json
+{
+  "productId": 0
+}
+```
+
+- Response
+
+```json
+{
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {}
+}
+```
+
+### 🔹 사용자별 쇼핑몰 선택 API
+
+- EndPint : `POST /api/v1/user/{userId}/preferred-stores`
+- Query Params : `?userId=1`
+- Request
+
+```json
+{
+  "storeIds": [
+    0
+  ]
+}
+```
+
+- Response
+
+```json
+{
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {}
+}
+```
+
+### 🔹 회원가입 API
+
+- EndPoint : `POST /api/v1/user/public/signup`
 - Request
     
 ```json
 {
-    "id": 4125
-}
-```
-
-### 🔹 상품 가격 최신화 API (크롤링한 데이터로 상품들 최신화 시키기)
-
-- EndPoint : `PUT /v1/product/4124`
-- Request
-    
-```json
-{
-    "id": 4124
+  "email": "string",
+  "password": "stringst"
 }
 ```
     
@@ -431,162 +432,11 @@
     
 ```json
 {
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
-        "price": 5000,
-        "updated_at": "2025-03-02T12:00:00Z"
-    }
-}
-```
-
-### 🔹 상품 가격 떨어졌을때 알림 API (기존가 보다 떨어졌을때 알림보내기-웹 자체 알람 방법 있으면 그걸로 만약 어려우면 smtp로 이메일 알람으로 대체)
-
-- EndPoint : `POST /v1/user/notification`
-- Response
-    
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "success"
-    },
-    "data": {
-        "product_id": 4124,
-        "target_price": 5000,
-        "alert_type": "email"  // or "push" or none
-    }
-}
-```
-
-### 🔹 상품 구매 API (쇼핑몰로 이동)
-
-- EndPoint : `GET /v1/product/{id}/purchase`
-- Query Params : `?store=coupang`
-- Path Params : id (product_id)
-- Response
-    
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "상품 구매 URL 조회 성공"
-    },
-    "data": {
-        "product_id": 4124,
-        "store": "coupang",
-        "purchase_url": "https://coupang.com/product/4124"
-    }
-}
-```
-    
-## 📌 크롤링 관련 API
-### 🔹 전체 크롤링 실행 API (관리자 전용)
-
-- EndPoint : `POST /v1/crawling/start`
-- Request
-    
-```json
-{
-    "stores": ["coupang", "11st", "naver"]
-}
-```
-    
-- Response
-    
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "크롤링이 시작되었습니다."
-    },
-    "data": {
-        "task_id": "abc12345"
-    }
-}
-```
-
-### 🔹 특정 상품 크롤링 API (온디맨드 크롤링) - 사용자가 요청한 상품만 실시간으로 크롤링해서 최신 가격을 업데이트
-
-- EndPoint : `POST /v1/crawling/products`
-- Request
-    
-```json
-{
-    "product_id": 4124
-}
-```
-    
-- Response
-    
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "상품 크롤링이 시작되었습니다."
-    },
-    "data": {
-        "task_id": "xyz98765"
-    }
-}
-```
-    
-
-### 🔹 크롤링 진행 상태 확인 API
-
-- EndPoint : `GET /v1/crawling/status`
-- Response
-    
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "현재 크롤링 상태 조회 성공"
-    },
-    "data": {
-        "running": true,
-        "last_executed": "2025-03-02T12:00:00Z",
-        "last_success": "2025-03-02T11:50:00Z"
-    }
-}
-```
-    
-
-### 🔹 크롤링 로그 조회 API
-
-- EndPoint : `GET /v1/crawling/logs`
-- Response
-    
-```json
-{
-    "result": {
-        "result_code": 200,
-        "result_message": "success",
-        "result_description": "크롤링 로그 조회 성공"
-    },
-    "data": {
-        "logs": [
-            {
-                "task_id": "abc12345",
-                "store": "coupang",
-                "status": "success",
-                "executed_at": "2025-03-02T12:00:00Z"
-            },
-            {
-                "task_id": "xyz98765",
-                "store": "naver",
-                "status": "failed",
-                "executed_at": "2025-03-01T10:30:00Z"
-            }
-        ]
-    }
+  "result": {
+    "resultCode": 0,
+    "resultMessage": "string",
+    "resultDescription": "string"
+  },
+  "data": {}
 }
 ```
