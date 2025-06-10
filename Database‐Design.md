@@ -6,7 +6,8 @@
 
 아래 ERD 다이어그램은 프로젝트에서 사용하는 테이블들의 관계를 나타냅니다.
 
-![ERD 다이어그램](https://github.com/user-attachments/assets/82620457-d923-4ca7-a218-53f5200187cc)
+![ERD 다이어그램](https://github.com/user-attachments/assets/ab8e9dea-b41d-4de5-be4a-ff026e787dd4)
+
 
 
 ## 📌 2. 테이블 설명
