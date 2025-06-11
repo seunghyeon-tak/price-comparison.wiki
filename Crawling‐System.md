@@ -1,6 +1,6 @@
 # 크롤링 시스템 문서
 
-- [!크롤링 프로젝트](https://github.com/seunghyeon-tak/shopping_mall_crawling)
+- [크롤링 프로젝트](https://github.com/seunghyeon-tak/shopping_mall_crawling)
 
 ## 📌 개요
 
