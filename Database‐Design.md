@@ -24,9 +24,53 @@
 |price_alerts | 가격 알림 설정 내역 저장|
 
 
-## 📌 3. 테이블 상세 구조
-### `user` 테이블
+## 📌 3. 테이블 관계 및 주요 컬럼
 
-### `product` 테이블
+### 1. users
+PK: id
 
-## 📌 4. 테이블 관계 설명
+컬럼: email, password, created_at, updated_at
+
+관계: price_alerts와 1:N 관계
+
+### 2. stores
+PK: id
+
+컬럼: name, homepage_url, logo_url
+
+관계: product_prices와 1:N 관계
+
+### 3. categories
+PK: id
+
+컬럼: name
+
+관계: products와 1:N 관계
+
+### 4. products
+PK: id
+
+컬럼: name, category_id, created_at, updated_at
+
+관계: product_images, product_prices, price_alerts와 각각 1:N 관계
+
+### 5. product_prices
+PK: id
+
+FK: product_id, store_id
+
+컬럼: price, checked_at
+
+### 6. product_images
+PK: id
+
+FK: product_id
+
+컬럼: image_url, priority
+
+### 7. price_alerts
+PK: id
+
+FK: user_id, product_id
+
+컬럼: target_price, is_active, created_at
